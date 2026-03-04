@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Jost", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url(./images/porsche.jpg)
+    no-repeat center center/cover;
+
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+}
+.todo-app{
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    color: white;
+    border-radius: 20px;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.75);
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter:blur(13px);
+
+
+}
+.todo-app h1{
+    font: size 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.stat-container {
+    padding:15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(122, 108, 108, 0.5);
+    display: flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+.details {
+    width: 100%;
+
+
+}
+.details h3 {
+    color: #fff;
+
+}
+#progressbar {
+    width: 100%;
+    height: 7px;
+    background-color: rgba(128, 108, 75, 0.503);
+    border-radius: 22px; 
+    position: relative;
+    margin-top: 15px;
+
+}
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #c7a853;
+    border-radius: 21px;
+    transition: width 0.3s ease;
+}
+#numbers {
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: #b5844c;
+    border:2px solid rgba(214, 154, 80, 0.5);
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    
+}
+.input-area input {
+    flex:1;
+    padding:10px 17px;
+    font-size: 1.1rem;
+    border:none;
+    outline:none;
+    border-radius:24px;
+    background-color: rgba(231, 202, 159, 0.5);
+    color: white;
+}
+.input-area input::placeholder{
+    color:#fffffff7;
+
+}
+.input-area{
+    display: flex;
+    align-items: center;
+}
+.input-area button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding: 10px 12px;
+    border:none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.1rem;
+    background: rgba(231, 202, 159, 0.5);
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+}
+.input-area button:hover{
+    transform: scale(1.18);
+    background-color:rgba(210, 172, 157, 0.497) ;
+}
+.todos-container{
+    width:100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+#task-list{
+    width: 100%;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color:rgba(182, 154, 109, 0.541);
+    margin-bottom: 11px;
+    padding:8px 10px;
+    border-radius: 32px;
+    font-size: 1.3rem;
+    color: #fff;
+    position: relative;
+    transition: box-shadow 0.2s ease;
+
+}
+#task-list li:hover {
+    box-shadow:0 0 10px rgba(0, 0, 0, 0.1) ;
+}
+#task-list li .checkbox {
+    min-width: 21px;
+    height: 21px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    appearance: none;
+    border-radius: 60%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+#task-list li.checkbox:checked{
+    background: #ffae00;
+    transform:scale(1.4);
+}
+#task-list li .checkbox:checked::before{
+    content: '\2713';
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    background-color: rgb(60, 60, 179);
+    border-radius:66%;
+}
+#task-list li span {
+    flex: 1;
+    margin-left: 10px;
+    word-wrap: break-word;
+}
+#task-list li.completed span {
+    text-decoration: 2px line-through #000;
+    color: #000;
+    font-size: bold;
+}
+
+.task-buttons {
+    display: flex;
+    gap:10px;
+    margin-right: auto;
+}
+.task-buttons button {
+    background-color: rgba(217, 198, 190, 0.38);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.task-buttons button:hover{
+    transform: scale(1.3);
+
+}
+.task-buttons .edit-btn {
+    background:#ffc003 ;
+}
+.task-buttons .delete-btn {
+    background: #cd5370;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 0 20px;
+        padding: 0 10px;
+    }
+
+    .todo-app {
+        padding: 1.5rem;
+        gap: 20px;
+    }
+
+
+    #numbers {
+        width: 60px;
+        height: 60px;
+        font-size: 1rem;
+    }
+
+    .input-area input {
+        font-size: 1rem;
+    }
+
+    #task-list li {
+        font-size: 1rem;
+    }
+}
